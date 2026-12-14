@@ -1,0 +1,8 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=.25,label="Experimentation warehouse | logical relationships",labelloc=t,fontname="Arial",fontsize=17];
+ node [shape=box,style="rounded,filled",fillcolor="#E6EFF9",fontname="Arial",fontsize=11];
+ edge [color="#7891AA",arrowsize=.6];
+ date [label="dim_date\nPK date_key"]; experiment [label="dim_experiment\nPK experiment_id"]; channel [label="dim_channel\nPK channel_id"]; user [label="dim_user\nPK user_id"];
+ assign [label="fact_assignments\nPK user_id\nAssigned arm",fillcolor="#D9EDE5"]; ev [label="fact_events\nPK event_id",fillcolor="#D9EDE5"]; orders [label="fact_orders\nPK order_id\nUnique user_id",fillcolor="#D9EDE5"]; ads [label="fact_ads_daily\nPK date + channel",fillcolor="#D9EDE5"];
+ channel -> user; channel -> ads; user -> assign; experiment -> assign; date -> assign; assign -> ev; assign -> orders; date -> ev; date -> orders; date -> ads;
+}

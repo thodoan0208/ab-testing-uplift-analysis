@@ -1,0 +1,5 @@
+experiment_name,primary_event,control_pct,treatment_pct,absolute_lift_pp,relative_lift_pct,contribution_delta_usd
+Campaign targeting,purchase,11.552,13.701,2.149,18.606,0.519
+Landing page,purchase,14.33,16.811,2.48,17.308,0.939
+Onboarding,activation,32.036,33.735,1.7,5.305,-0.06
+Promotion,purchase,15.347,19.873,4.526,29.491,-3.242

@@ -1,0 +1,9 @@
+experiment_name,primary_event,treatment,assigned,exposed,successes,primary_rate_pct,net_revenue_per_assigned_usd,contribution_per_assigned_usd,refund_per_assigned_pct
+Campaign targeting,purchase,0,11972,11632,1383,11.552,9.523,4.511,0.418
+Campaign targeting,purchase,1,12028,11313,1648,13.701,11.017,5.03,0.723
+Landing page,purchase,0,8011,7780,1148,14.33,11.734,5.558,0.662
+Landing page,purchase,1,7989,7500,1343,16.811,13.716,6.497,0.701
+Onboarding,activation,0,8041,7813,2576,32.036,8.883,4.208,0.41
+Onboarding,activation,1,7959,7486,2685,33.735,8.757,4.148,0.515
+Promotion,purchase,0,9018,8715,1384,15.347,12.519,5.93,0.688
+Promotion,purchase,1,8982,8438,1785,19.873,10.832,2.689,1.625

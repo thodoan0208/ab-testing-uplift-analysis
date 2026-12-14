@@ -1,0 +1,5 @@
+experiment_id,experiment_name,primary_event,planning_baseline,planning_mde,allocation_treatment,window_days
+1,Campaign targeting,purchase,0.1,0.02,0.5,7
+2,Landing page,purchase,0.12,0.02,0.5,7
+3,Onboarding,activation,0.3,0.03,0.5,7
+4,Promotion,purchase,0.14,0.02,0.5,7

@@ -1,0 +1,33 @@
+test_binary_signal (tests.test_quality.Statistics.test_binary_signal) ... ok
+test_binary_zero (tests.test_quality.Statistics.test_binary_zero) ... ok
+test_curve_endpoints (tests.test_quality.Statistics.test_curve_endpoints) ... ok
+test_holdout_disjoint (tests.test_quality.Statistics.test_holdout_disjoint) ... ok
+test_holm (tests.test_quality.Statistics.test_holm) ... ok
+test_ipw (tests.test_quality.Statistics.test_ipw) ... ok
+test_no_feature_leakage (tests.test_quality.Statistics.test_no_feature_leakage) ... ok
+test_power (tests.test_quality.Statistics.test_power) ... ok
+test_sql_python (tests.test_quality.Statistics.test_sql_python) ... ok
+test_srm (tests.test_quality.Statistics.test_srm) ... ok
+test_ad_spine (tests.test_quality.Warehouse.test_ad_spine) ... ok
+test_arm_total (tests.test_quality.Warehouse.test_arm_total) ... ok
+test_arms (tests.test_quality.Warehouse.test_arms) ... ok
+test_contact_cost (tests.test_quality.Warehouse.test_contact_cost) ... ok
+test_duplicate_rejected (tests.test_quality.Warehouse.test_duplicate_rejected) ... ok
+test_event_window (tests.test_quality.Warehouse.test_event_window) ... ok
+test_exposure (tests.test_quality.Warehouse.test_exposure) ... ok
+test_fk (tests.test_quality.Warehouse.test_fk) ... ok
+test_maturity (tests.test_quality.Warehouse.test_maturity) ... ok
+test_order_window (tests.test_quality.Warehouse.test_order_window) ... ok
+test_primary_event (tests.test_quality.Warehouse.test_primary_event) ... ok
+test_profit (tests.test_quality.Warehouse.test_profit) ... ok
+test_purchase_event (tests.test_quality.Warehouse.test_purchase_event) ... ok
+test_refunds (tests.test_quality.Warehouse.test_refunds) ... ok
+test_revenue (tests.test_quality.Warehouse.test_revenue) ... ok
+test_sql_reports (tests.test_quality.Warehouse.test_sql_reports) ... ok
+test_unique_assignments (tests.test_quality.Warehouse.test_unique_assignments) ... ok
+test_unit_coverage (tests.test_quality.Warehouse.test_unit_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 5.378s
+
+OK

@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.3,nodesep=.35,ranksep=.48,label="Experimentation & uplift | evidence pipeline",labelloc=t,fontname="Arial",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#E6EFF6",color="#688A94",fontname="Arial",fontsize=11,margin=".15,.12"];
+ edge [color="#718A94",arrowsize=.7];
+ {rank=same; users [label="Pre-assignment features\nUser / acquisition channel"]; assignments [label="Randomization\nFour independent experiments"]; orders [label="Events + transactions\n7-day follow-up"]; ads [label="Background ads\nDaily channel aggregate"];}
+ users -> raw; assignments -> raw; orders -> raw; ads -> raw;
+ raw [label="Python synthetic generator\nSeed 42 | USD cents"];
+ raw -> warehouse;
+ warehouse [label="SQLite star schema\nAssignment grain + separate facts"];
+ warehouse -> qa; warehouse -> mart;
+ qa [label="Automated QA\nKeys • ITT • reconciliation",fillcolor="#DCEFE6"]; qa -> mart [style=dashed];
+ mart [label="Mature user-level ITT mart\nEvery randomized user retained"];
+ mart -> inference; mart -> model;
+ {rank=same; inference [label="Fixed-horizon inference\nPower / SRM / Holm / guardrails"]; model [label="Campaign T-learner\nTrain / held-out policy evaluation"];}
+ inference -> bi; model -> bi;
+ bi [label="Decision report + Power BI specification\nCausal interpretation with limitations",fillcolor="#DCEFE6"];
+}

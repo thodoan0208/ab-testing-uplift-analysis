@@ -1,0 +1,76 @@
+// Create each measure separately. Table names follow dashboard_spec.md.
+Assigned Users = COUNTROWS ( FILTER ( 'Unit', 'Unit'[mature] = 1 ) )
+
+Primary Successes =
+IF ( HASONEVALUE ( 'Experiment'[experiment_id] ),
+    CALCULATE ( SUM ( 'Unit'[primary_success] ), 'Unit'[mature] = 1 ) )
+
+Primary Rate = DIVIDE ( [Primary Successes], [Assigned Users] )
+
+Control Rate = CALCULATE ( [Primary Rate], 'Unit'[treatment] = 0 )
+
+Treatment Rate = CALCULATE ( [Primary Rate], 'Unit'[treatment] = 1 )
+
+Lift pp =
+IF ( NOT ISBLANK ( [Control Rate] ) && NOT ISBLANK ( [Treatment Rate] ),
+    100 * ( [Treatment Rate] - [Control Rate] ) )
+
+Relative Lift = DIVIDE ( [Treatment Rate] - [Control Rate], [Control Rate] )
+
+Exposure Rate =
+DIVIDE ( CALCULATE ( SUM ( 'Unit'[exposed] ), 'Unit'[mature] = 1 ), [Assigned Users] )
+
+Purchase Rate =
+DIVIDE ( CALCULATE ( SUM ( 'Unit'[purchase] ), 'Unit'[mature] = 1 ), [Assigned Users] )
+
+Activation Rate =
+DIVIDE ( CALCULATE ( SUM ( 'Unit'[activation] ), 'Unit'[mature] = 1 ), [Assigned Users] )
+
+Net Revenue USD = DIVIDE ( CALCULATE ( SUM ( 'Unit'[net_cents] ), 'Unit'[mature] = 1 ), 100 )
+
+COGS USD = DIVIDE ( CALCULATE ( SUM ( 'Unit'[cogs_cents] ), 'Unit'[mature] = 1 ), 100 )
+
+Contact Cost USD = DIVIDE ( CALCULATE ( SUM ( 'Unit'[contact_cost_cents] ), 'Unit'[mature] = 1 ), 100 )
+
+Contribution USD = [Net Revenue USD] - [COGS USD] - [Contact Cost USD]
+
+Contribution per User = DIVIDE ( [Contribution USD], [Assigned Users] )
+
+Contribution Delta =
+VAR T = CALCULATE ( [Contribution per User], 'Unit'[treatment] = 1 )
+VAR C = CALCULATE ( [Contribution per User], 'Unit'[treatment] = 0 )
+RETURN IF ( NOT ISBLANK ( T ) && NOT ISBLANK ( C ), T - C )
+
+Refund Risk =
+DIVIDE ( CALCULATE ( SUM ( 'Unit'[refunded] ), 'Unit'[mature] = 1 ), [Assigned Users] )
+
+Refund Delta pp =
+VAR T = CALCULATE ( [Refund Risk], 'Unit'[treatment] = 1 )
+VAR C = CALCULATE ( [Refund Risk], 'Unit'[treatment] = 0 )
+RETURN IF ( NOT ISBLANK ( T ) && NOT ISBLANK ( C ), 100 * ( T - C ) )
+
+Media Spend USD = DIVIDE ( SUM ( 'Media'[spend_cents] ), 100 )
+
+Media CTR = DIVIDE ( SUM ( 'Media'[clicks] ), SUM ( 'Media'[impressions] ) )
+
+Media CPC = DIVIDE ( [Media Spend USD], SUM ( 'Media'[clicks] ) )
+
+Media CPM = DIVIDE ( 1000 * [Media Spend USD], SUM ( 'Media'[impressions] ) )
+
+// Inference uses disconnected Results table; never average p-values or CI endpoints.
+Holm p = SELECTEDVALUE ( 'Results'[holm_p] )
+SRM p = SELECTEDVALUE ( 'Results'[srm_p] )
+Fixed Lift pp = SELECTEDVALUE ( 'Results'[difference_pp] )
+Fixed CI Low pp = SELECTEDVALUE ( 'Results'[ci95_low_pp] )
+Fixed CI High pp = SELECTEDVALUE ( 'Results'[ci95_high_pp] )
+Fixed Contribution Delta = SELECTEDVALUE ( 'Results'[contribution_delta_usd] )
+Fixed Contribution CI Low = SELECTEDVALUE ( 'Results'[contribution_ci95_low_usd] )
+Fixed Refund CI High pp = SELECTEDVALUE ( 'Results'[refund_ci95_high_pp] )
+Decision = SELECTEDVALUE ( 'Results'[decision], "Select one experiment" )
+
+// Fixed, disconnected holdout only.
+Holdout Users = SELECTEDVALUE ( 'UpliftMetrics'[holdout_n] )
+Qini Area = SELECTEDVALUE ( 'UpliftMetrics'[qini_auc] )
+AUUC = SELECTEDVALUE ( 'UpliftMetrics'[auuc] )
+Top20 Lift pp = SELECTEDVALUE ( 'UpliftMetrics'[top20_uplift_pp] )
+Policy Gain per 1000 = SELECTEDVALUE ( 'UpliftMetrics'[top20_vs_random_incremental_per_1000] )
