@@ -1,0 +1,5 @@
+experiment,all_assigned,mature_control,mature_treatment,planned_per_arm,meets_planned_sample,complete_window,all_assignment_srm_p,maximum_absolute_smd,readiness,flags,original_decision,next_step
+Campaign targeting,24000,11972,12028,5458,True,True,0.7177418151273796,0.03232973100468512,Design checks clear,,Candidate for rollout,Independent validation; no automatic rollout
+Landing page,16000,8011,7989,6305,True,True,0.8619241916771254,0.042692027562962725,Design checks clear,,Candidate for rollout,Independent validation; no automatic rollout
+Onboarding,16000,8041,7959,5346,True,True,0.5168123254903328,0.02468487204865463,Design checks clear,,Hold: guardrail risk,Hold or redesign; review guardrails
+Promotion,18000,9018,8982,7108,True,True,0.788446734264471,0.030902253470970368,Design checks clear,,Hold: guardrail risk,Hold or redesign; review guardrails

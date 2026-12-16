@@ -53,10 +53,24 @@ Use Python 3.10+ and a terminal from the repository root.
     python -m src.pipeline
     python -m src.experiment
     python -m src.uplift
+    python -m src.readiness
     python -m unittest discover -v
     python -m src.visualize
 
 The SQL pipeline runs in SQLite with no external credentials. Generated raw CSVs, analysis marts and reports are included. Exact tested package versions are in requirements-tested.txt. For Colab, open the notebooks in order; upload this ZIP when the setup cell requests it.
+
+## Decision readiness & experiment planning
+
+A separate audit reconciles all assigned users with mature outcome counts, checks all-assignment SRM, compares pre-assignment covariates using standardized mean differences, and verifies the pre-planned sample target. A prospective sensitivity grid compares 80%/90% power and multiple MDE scenarios. Design checks clear does not imply a production rollout.
+
+| Resource | Purpose |
+|---|---|
+| [Decision readiness](reports/decision_readiness.csv) | Sample, maturity, SRM, covariate balance and next action |
+| [Sample-size scenarios](reports/planning_sensitivity.csv) | Prospective sizing and illustrative enrollment duration |
+| [Baseline balance](reports/baseline_balance.csv) | Covariate diagnostic, not a significance test |
+| [Validation log](reports/validation_2026-12-16.txt) | Fresh local end-to-end test run |
+| [Decision readiness methodology](docs/decision_readiness.md) | Assumptions and safeguards |
+| [Interview walkthrough (Vietnamese)](docs/interview_walkthrough_VI.md) | 12 questions, exercises and honest CV framing |
 
 ## Repository contents
 
@@ -85,3 +99,4 @@ The SQL pipeline runs in SQLite with no external credentials. Generated raw CSVs
 ## Business recommendations and limitations
 
 Review the [business case](docs/business_case.md) and [decision memo](docs/recommendations.md). The generator intentionally contains heterogeneous effects and simplified customer economics. The analysis does not capture long-term retention, fulfillment costs, real-world interference, attribution, or production deployment. Background ad aggregates are not linked to experimental revenue; ROAS must not be calculated from these files. Nominal confidence intervals and guardrails do not establish familywise-adjusted confidence or formal noninferiority. Holdout targeting intervals are approximate and do not include uncertainty from model training. A real deployment requires independent validation, guardrail power, privacy review and monitoring.
+
